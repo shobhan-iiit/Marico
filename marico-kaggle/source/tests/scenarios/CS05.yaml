@@ -1,0 +1,19 @@
+id: CS05
+title: Hindi -> English switch
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan bataiye
+- Please send 10 pieces of Parachute 500 ml
+- say: no that's all
+  when: ask_more
+- say: no thanks
+  when: cross_sell_offer
+- say: yes please confirm
+  when: readback
+expect:
+  order_lines:
+    P001: 10
+  final_reply_lang: en

@@ -1,0 +1,19 @@
+id: X05
+title: Order and complaint in one call
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- parachute 500 ml 10 bhej do, aur pichhli baar 2 piece kam aaye the
+- say: parachute 500 ml
+  when: complaint_ask_product
+- say: 4 mile the
+  when: complaint_ask_quantity
+- say: haan
+  when: complaint_recorded
+expect:
+  order_lines:
+    P001: 10
+  complaints: 1

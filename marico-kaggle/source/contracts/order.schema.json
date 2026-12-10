@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order",
+  "description": "Structured order record handed to a distributor OMS (only CONFIRMED orders).",
+  "type": "object",
+  "required": [
+    "order_id",
+    "idempotency_key",
+    "call_id",
+    "created_at_ist",
+    "retailer_id",
+    "distributor_id",
+    "lines",
+    "order_value_inr",
+    "price_basis",
+    "confirmation"
+  ],
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "pattern": "^ORD-[0-9]{8}-R[0-9]{3}-[0-9]{4}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 16
+    },
+    "call_id": {
+      "type": "string"
+    },
+    "created_at_ist": {
+      "type": "string"
+    },
+    "retailer_id": {
+      "type": "string",
+      "pattern": "^R[0-9]{3}$"
+    },
+    "distributor_id": {
+      "type": "string",
+      "pattern": "^D[0-9]{3}$"
+    },
+    "languages_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "line_no",
+          "sku_id",
+          "product_name",
+          "pack_size",
+          "quantity_units",
+          "selling_unit",
+          "unit_price_inr",
+          "line_value_inr",
+          "source",
+          "stock_check"
+        ],
+        "properties": {
+          "line_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sku_id": {
+            "type": "string",
+            "pattern": "^P[0-9]{3}$"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "pack_size": {
+            "type": "string"
+          },
+          "quantity_units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "selling_unit": {
+            "type": "string"
+          },
+          "unit_price_inr": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "line_value_inr": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source": {
+            "enum": [
+              "retailer_request",
+              "agent_recommendation",
+              "cross_sell",
+              "oos_alternative"
+            ]
+          },
+          "stock_check": {
+            "type": "object",
+            "required": [
+              "available_at_add",
+              "available_at_confirm",
+              "snapshot_date"
+            ],
+            "properties": {
+              "available_at_add": {
+                "type": "integer"
+              },
+              "available_at_confirm": {
+                "type": "integer"
+              },
+              "snapshot_date": {
+                "type": "string"
+              }
+            }
+          },
+          "unit_conversion": {
+            "type": "object",
+            "properties": {
+              "retailer_said": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "assumed_factor": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "retailer_stated",
+                  "catalogue_rule",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "order_value_inr": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "price_basis": {
+      "const": "Distributor_Billing_Price_INR"
+    },
+    "confirmation": {
+      "type": "object",
+      "required": [
+        "status",
+        "readback_version",
+        "confirmed_at_ist",
+        "retailer_utterance"
+      ],
+      "properties": {
+        "status": {
+          "const": "CONFIRMED"
+        },
+        "readback_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "confirmed_at_ist": {
+          "type": "string"
+        },
+        "retailer_utterance": {
+          "type": "string"
+        }
+      }
+    },
+    "cross_sell": {
+      "type": "object",
+      "properties": {
+        "offered": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accepted": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "follow_ups": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "object"
+    }
+  }
+}

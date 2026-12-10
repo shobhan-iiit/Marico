@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+marico-kaggle/local_run/
+marico-kaggle/source/dryrun_out/
+marico-kaggle/dryrun_reports/orders/
+marico-kaggle/dryrun_reports/scorecards/
+marico-kaggle/dryrun_reports/*.csv
+marico-kaggle/upload/marico-raw/*
+marico-kaggle/upload/marico-test-audio/real_clips/
+*.db
+*.sqlite

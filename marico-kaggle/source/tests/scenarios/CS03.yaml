@@ -1,0 +1,19 @@
+id: CS03
+title: Out-of-stock SKU (Gold at D005)
+retailer_id: R043
+language: hi
+clock_now_ist: '2026-11-20T12:20:00+05:30'
+turns:
+- haan ji
+- haan
+- saffola gold 1 litre 10 bhej do
+- say: haan chalega
+  when: oos_with_alternative
+expect:
+  order_excludes:
+  - P006
+  - P007
+  acts_include:
+  - oos_with_alternative
+  order_contains:
+    P008: 10

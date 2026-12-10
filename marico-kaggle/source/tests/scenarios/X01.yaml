@@ -1,0 +1,16 @@
+id: X01
+title: Product / price / pack question
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- parachute 500 ml kitne ka hai?
+- say: 10 bhej do
+  when: ask_quantity
+expect:
+  order_lines:
+    P001: 10
+  acts_include:
+  - product_info

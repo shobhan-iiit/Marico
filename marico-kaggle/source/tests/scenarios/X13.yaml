@@ -1,0 +1,15 @@
+id: X13
+title: Identification by contact ID
+retailer_id: null
+language: hi
+clock_now_ist: '2026-11-20T12:20:00+05:30'
+turns:
+- mera contact ID TEST-0022 hai
+- haan
+- parachute 200 ml 5 bhej do
+- say: pehla wala
+  when: clarify_sku
+expect:
+  order_lines:
+    P002: 5
+mode: identify

@@ -1,0 +1,4 @@
+file,language,reference_text,scenario
+real_hi_01_order_basic.wav,hi,parachute 500 ml ke das piece bhej do,order_basic
+real_hi_02_quantity_change.wav,hi,nahi das nahi pandrah kar do,quantity_change
+real_en_01_language_switch.wav,en,please send ten pieces of parachute 500 ml,language_switch

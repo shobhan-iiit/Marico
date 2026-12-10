@@ -1,0 +1,13 @@
+id: CS02
+title: Busy retailer, call after 5 PM
+retailer_id: R002
+language: hi
+clock_now_ist: '2026-11-20T11:00:00+05:30'
+turns:
+- haan ji
+- abhi busy hoon, 5 baje ke baad call karna
+expect:
+  no_order: true
+  callbacks: 1
+  callback_at: 2026-11-20T17:00
+  outcome: callback_requested

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FollowUp",
+  "description": "Callbacks, escalations, do-not-call events, market insights and security events.",
+  "type": "object",
+  "required": [
+    "kind",
+    "id",
+    "call_id",
+    "retailer_id",
+    "created_at_ist"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "callback",
+        "escalation",
+        "dnc_event",
+        "market_insight",
+        "security_event"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "call_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retailer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at_ist": {
+      "type": "string"
+    },
+    "callback_at_ist": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "callback_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_by": {
+      "enum": [
+        "retailer",
+        "agent_policy",
+        null
+      ]
+    },
+    "escalation_type": {
+      "enum": [
+        "human_requested",
+        "complaint",
+        "commercial_query",
+        "low_confidence",
+        "abuse",
+        "anomaly",
+        "system",
+        "out_of_scope",
+        null
+      ]
+    },
+    "priority": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        null
+      ]
+    },
+    "insight_type": {
+      "enum": [
+        "competitor_activity",
+        "unlisted_product",
+        "unfulfilled_demand",
+        "stock_position",
+        "other",
+        null
+      ]
+    },
+    "security_type": {
+      "enum": [
+        "injection_attempt",
+        "other_retailer_data",
+        "abuse",
+        null
+      ]
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "callback"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "callback_at_ist",
+          "requested_by"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "escalation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "escalation_type",
+          "priority"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "market_insight"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "insight_type"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "security_event"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "security_type"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+id: CS11
+title: A few more than last time
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- parachute 500 ml pichhli baar se thoda zyada bhej do
+- say: '8'
+  when: ask_quantity_vague
+expect:
+  order_lines:
+    P001: 8
+  acts_include:
+  - ask_quantity_vague

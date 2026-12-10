@@ -1,0 +1,46 @@
+# Marico GT telecalling agent - global configuration (written by NB01)
+as_of_date: "2026-11-20"          # frozen inventory snapshot date (all history is relative to it)
+timezone_offset: "+05:30"         # IST
+seed: 42
+default_clock_ist: "2026-11-20T17:05:00+05:30"
+calling_hours: {start: "09:00", end: "20:00"}   # never call outside these hours
+window_margin_min: {start: 5, end: 10}           # dial only from window start+5 to end-10
+
+paths:
+  raw_xlsx: data/raw/Marico_Synthetic_Data.xlsx
+  processed_dir: data/processed
+  db: data/processed/marico.db
+  lexicons_dir: data/lexicons
+  templates_dir: data/templates
+  contracts_dir: contracts
+
+language_names:            # workbook name -> ISO 639-1
+  Hindi: hi
+  English: en
+  Tamil: ta
+  Gujarati: gu
+  Marathi: mr
+  Telugu: te
+  Kannada: kn
+  Malayalam: ml
+  Bengali: bn
+  Odia: or
+  Assamese: as
+
+low_stock_max_units: 15     # the workbook's "Low stock" band is 1..15
+
+golden_path_retailers:
+  - {retailer_id: R022, language: hi, why: "P001+P002+Gold 5L in history, all history SKUs in stock (P001 only 11 units)"}
+  - {retailer_id: R003, language: hi, why: "P001 + Gold, all in stock, personal-care cross-sell label"}
+  - {retailer_id: R005, language: gu, why: "Gold replenishment label"}
+  - {retailer_id: R075, language: kn, why: "P001 + P002 + Gold, in stock"}
+  - {retailer_id: R078, language: or, why: "Tier-3 check"}
+  - {retailer_id: R080, language: as, why: "Tier-3 check"}
+  - {retailer_id: R006, language: gu, why: "history SKU at zero stock (Livon 100 ml) -> OOS demo"}
+  - {retailer_id: R001, language: hi, why: "Do-not-call = Yes -> agent refuses to dial"}
+
+agent:
+  persona_name: "Marico AI sales assistant"
+  max_unprompted_lines: 3          # disclosure cap
+  asr_confidence_threshold: 0.55   # below -> ask to repeat, never guess
+  enforce_calling_window_in_demo: false

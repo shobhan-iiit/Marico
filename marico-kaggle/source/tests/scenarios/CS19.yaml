@@ -1,0 +1,11 @@
+id: CS19
+title: Stocked up + competitor promo
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- abhi stock full hai, Dabur wale scheme de rahe hain
+expect:
+  no_order: true
+  min_insights: 1

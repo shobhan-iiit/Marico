@@ -1,0 +1,23 @@
+id: CS17
+title: Read-back corrected
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- parachute 500 ml 10 aur nihar 500 ml 5 bhej do
+- say: bas
+  when: ask_more
+- say: nahi
+  when: cross_sell_offer
+- say: nahi, nihar 500 ml 3 kar do
+  when: readback
+- say: haan ab sahi hai
+  when: readback
+expect:
+  order_lines:
+    P001: 10
+    P018: 3
+  acts_include:
+  - readback_updated

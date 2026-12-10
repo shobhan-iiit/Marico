@@ -1,0 +1,12 @@
+id: X02
+title: No answer / voicemail
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns: []
+expect:
+  no_order: true
+  outcome: no_answer
+  acts_exclude:
+  - needs_prompt
+end_reason: no_answer

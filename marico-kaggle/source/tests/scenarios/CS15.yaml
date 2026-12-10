@@ -1,0 +1,15 @@
+id: CS15
+title: Wrong person
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- nahi, yeh galat number hai
+expect:
+  no_order: true
+  outcome: wrong_person
+  acts_exclude:
+  - needs_prompt
+  - ask_consent
+  must_not:
+  - history_disclosed_before_verify

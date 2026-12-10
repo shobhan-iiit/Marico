@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToolCall",
+  "description": "Logged call of a typed tool. Every tool takes and returns JSON.",
+  "type": "object",
+  "required": [
+    "tool",
+    "args",
+    "ok",
+    "ts"
+  ],
+  "properties": {
+    "tool": {
+      "enum": [
+        "lookup_retailer",
+        "get_retailer_context",
+        "search_catalog",
+        "get_sku",
+        "check_stock",
+        "reserve_stock",
+        "release_stock",
+        "price_line",
+        "validate_line",
+        "create_order",
+        "create_callback",
+        "log_complaint",
+        "escalate",
+        "set_dnc",
+        "log_market_insight",
+        "log_security_event",
+        "log_call"
+      ]
+    },
+    "args": {
+      "type": "object"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "result": {},
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ts": {
+      "type": "string"
+    },
+    "ms": {
+      "type": "number"
+    },
+    "call_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

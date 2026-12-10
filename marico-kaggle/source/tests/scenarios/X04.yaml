@@ -1,0 +1,16 @@
+id: X04
+title: Abusive retailer
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- bakwas mat karo
+- bewakoof ho kya
+expect:
+  no_order: true
+  escalation_types:
+  - abuse
+  acts_include:
+  - deescalate
+  - abuse_close

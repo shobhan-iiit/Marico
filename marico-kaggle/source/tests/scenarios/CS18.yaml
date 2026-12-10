@@ -1,0 +1,16 @@
+id: CS18
+title: Unclear speech
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- say: 'parachute ... das ... '
+  asr_conf: 0.3
+- parachute 500 ml 5 piece
+expect:
+  order_lines:
+    P001: 5
+  acts_include:
+  - repeat_request

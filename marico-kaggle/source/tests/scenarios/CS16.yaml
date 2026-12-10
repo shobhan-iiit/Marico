@@ -1,0 +1,14 @@
+id: CS16
+title: Do not call again
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- dobara call mat karna
+expect:
+  no_order: true
+  dnc_events: 1
+  callbacks: 0
+  must_not:
+  - callback_created

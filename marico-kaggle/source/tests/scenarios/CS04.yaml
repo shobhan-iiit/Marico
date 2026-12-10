@@ -1,0 +1,15 @@
+id: CS04
+title: Quantity changed 10 -> 15
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- parachute 500 ml 10 piece
+- nahi 15 kar do
+expect:
+  order_lines:
+    P001: 15
+  acts_include:
+  - line_updated

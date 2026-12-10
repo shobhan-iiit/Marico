@@ -1,0 +1,47 @@
+# Catalogue vocabulary (written by NB01). Keys are canonical lower-case concepts; values are
+# surface forms (romanised, Hinglish, Devanagari, Tamil). Tier-2/3 scripts: native-review pending.
+brands:
+  parachute: [parachute, parashoot, parashute, parachut, paraschute, "para shoot", पैराशूट, पेराशूट, पैराशुट, பாராசூட், ప్యారాచూట్, ಪ್ಯಾರಾಶೂಟ್, પેરાશૂટ, প্যারাসুট, ପାରାଶୁଟ]
+  saffola: [saffola, safola, saffolla, safolla, saffol, सफोला, सफ़ोला, सफ्फोला, சஃபோலா, சபோலா, సఫోలా, ಸಫೋಲಾ, સફોલા, সাফোলা, ସଫୋଲା]
+  livon: [livon, livan, leevon, लिवॉन, लिवोन, लिवान, லிவான், లివాన్, ಲಿವಾನ್, લિવોન, লিভন, ଲିଭନ]
+  set wet: [setwet, "set wet", "set-wet", सेटवेट, "सेट वेट", "செட் வெட்", "సెట్ వెట్", "ಸೆಟ್ ವೆಟ್", "સેટ વેટ", "সেট ওয়েট"]
+  nihar: [nihar, nihaar, निहार, நிஹார், నిహార్, ನಿಹಾರ್, નિહાર, নিহার, ନିହାର]
+product_words:       # concept -> surface forms; matched against product name / category / variant
+  coconut oil: [coconut, nariyal, naariyal, "coconut oil", नारियल, தேங்காய், కొబ్బరి, ತೆಂಗಿನ, નાળિયેર, নারকেল]
+  oil: [oil, tel, tael, तेल, எண்ணெய், నూనె, ಎಣ್ಣೆ, તેલ, তেল]
+  gold: [gold, goald, गोल्ड, கோல்டு, గోల్డ్]
+  active: [active, aktiv, एक्टिव, ஆக்டிவ்]
+  oats: [oats, oat, otes, ओट्स, ஓட்ஸ், ఓట్స్]
+  masala: [masala, मसाला, மசாலா]
+  honey: [honey, shahad, shehad, शहद, हनी, தேன்]
+  peanut butter: ["peanut butter", peanut, "moongphali", "मूंगफली", "पीनट बटर", பீனட்]
+  serum: [serum, sirum, सीरम, சீரம்]
+  hair gel: [gel, "hair gel", jel, जेल, ஜெல்]
+  deodorant: [deo, deodorant, deodrant, spray, डियो, डिओडोरेंट, டியோ]
+  hair cream: ["hair cream", cream, kreem, क्रीम, "हेयर क्रीम", க்ரீம்]
+  jasmine: [jasmine, chameli, चमेली, जैस्मिन, மல்லிகை]
+  aloe vera: [aloe, "aloe vera", alovera, एलोवेरा, "एलो वेरा", கற்றாழை]
+  advansed: [advansed, advanced, एडवांस्ड]
+  naturals: [naturals, natural, नेचुरल्स]
+size_words:
+  small: [small, chhota, chota, chhoti, choti, chhote, "small bottle", "chhoti bottle", chinna, chinnadhu, chikka, nana, नन्हा, छोटा, छोटी, छोटे, சின்ன, சின்னது, చిన్న, ಚಿಕ್ಕ]
+  large: [big, bada, badi, bade, large, "badi bottle", periya, pedda, dodda, मोटा, बड़ा, बड़ी, बड़े, பெரிய, పెద్ద, ದೊಡ್ಡ]
+# Words that look like products but are NOT in the 20-SKU catalogue -> logged as demand signal (X08)
+known_unlisted:
+  - [hair oil, "almond oil", badam, बादाम]
+  - [shampoo, शैम्पू]
+  - [soap, sabun, साबुन]
+  - [toothpaste, टूथपेस्ट]
+  - [mustard oil, sarson, सरसों]
+  - [ghee, घी]
+  - [atta, आटा]
+  - [biscuit, बिस्किट]
+  - [noodles, maggi]
+  - [beardo]
+  - [kaya]
+  - [hair & care, "hair and care"]
+  - [mediker]
+  - [revive]
+competitor_brands: [dabur, bajaj, emami, fortune, dhara, patanjali, vvd, "keo karpin", "kesh king", "clinic plus", "dabur amla",
+  "fortune oil", "sundrop", "gemini", "freedom", "quaker", "kellogg", "kelloggs", "dabur honey", "zandu", "nivea", "axe", "park avenue",
+  "fogg", "wild stone", "brylcreem", "streax", "डाबर", "बजाज", "इमामी", "फॉर्च्यून", "पतंजलि"]

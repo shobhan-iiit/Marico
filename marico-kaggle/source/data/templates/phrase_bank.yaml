@@ -1,0 +1,8 @@
+# Static phrases pre-synthesised into the phrase cache (written by NB05). Slot-free NLG templates are
+# added automatically (see speech/phrase_cache.static_phrases). Fillers cover LLM/TTS latency.
+hi:
+  fillers: ["जी।", "ठीक है।", "एक सेकंड।", "जी, देख रही हूँ।", "धन्यवाद!"]
+en:
+  fillers: ["Okay.", "Sure.", "One second.", "Let me check.", "Thank you!"]
+ta:
+  fillers: ["சரி.", "ஒரு நொடி.", "நன்றி!"]

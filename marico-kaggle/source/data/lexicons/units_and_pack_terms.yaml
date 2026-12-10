@@ -1,0 +1,102 @@
+# Unit vocabulary (written by NB01). The workbook has NO box/carton conversion, so container
+# units always trigger a clarification question; they are never converted by assumption.
+selling_unit:        # the SKU's own selling unit (piece / 1-litre pack / 5-litre pack / sachet): factor 1
+  - piece
+  - pieces
+  - pc
+  - pcs
+  - pis
+  - peace
+  - nag
+  - unit
+  - units
+  - bottle
+  - bottles
+  - botal
+  - botl
+  - packet
+  - packets
+  - pack
+  - packs
+  - pouch
+  - sachet
+  - sachets
+  - jar
+  - jars
+  - tube
+  - tubes
+  - can
+  - cans
+  - पीस
+  - नग
+  - बोतल
+  - पैकेट
+  - पैक
+  - पाउच
+  - सैशे
+  - डिब्बी
+  - பீஸ்
+  - பாட்டில்
+  - பாக்கெட்
+container:           # requires the retailer to state pieces-per-container (CS07)
+  - box
+  - boxes
+  - carton
+  - cartons
+  - case
+  - cases
+  - peti
+  - petti
+  - crate
+  - crates
+  - dabba
+  - dibba
+  - outer
+  - बॉक्स
+  - डिब्बा
+  - डब्बा
+  - पेटी
+  - कार्टन
+  - केस
+  - பெட்டி
+  - பாக்ஸ்
+dozen:               # 12 selling units, allowed only for SKUs sold by the piece
+  - dozen
+  - dozens
+  - darjan
+  - darzan
+  - दर्जन
+  - டஜன்
+volume_litre:        # "10 litre" as a QUANTITY (edible oil rule, see units.py)
+  - litre
+  - litres
+  - liter
+  - liters
+  - ltr
+  - ltrs
+  - lit
+  - लीटर
+  - लिटर
+  - லிட்டர்
+pack_size_units:     # a number followed by these is a PACK SIZE, not a quantity
+  ml: [ml, mls, millilitre, milliliter, एमएल, मिली, மிலி]
+  g: [g, gm, gms, gram, grams, gramme, ग्राम, கிராம்]
+  kg: [kg, kgs, kilo, kilogram, किलो, கிலோ]
+  litre: [litre, litres, liter, liters, ltr, l, लीटर, लिटर, லிட்டர்]
+pack_phrases:        # colloquial pack sizes
+  "aadha litre": "500 ml"
+  "adha litre": "500 ml"
+  "half litre": "500 ml"
+  "आधा लीटर": "500 ml"
+  "ek litre": "1 litre"
+  "one litre": "1 litre"
+  "paanch litre": "5 litre"
+  "five litre": "5 litre"
+  "ek kilo": "1 kg"
+  "one kg": "1 kg"
+  "aadha kilo": "500 g"
+  "half kg": "500 g"
+unit_labels:         # how the agent SAYS the selling unit (plural form used for qty != 1 in en)
+  piece:   {hi: पीस, en: [piece, pieces], ta: பீஸ், default: pieces}
+  pack:    {hi: पैक, en: [pack, packs], ta: பாக்கெட், default: packs}
+  sachet:  {hi: सैशे, en: [sachet, sachets], ta: சாஷே, default: sachets}

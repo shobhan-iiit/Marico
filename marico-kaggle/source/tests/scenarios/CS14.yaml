@@ -1,0 +1,19 @@
+id: CS14
+title: Cross-sell offered once, refusal accepted
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- parachute 500 ml 10 bhej do
+- say: bas
+  when: ask_more
+- say: nahi rehne do
+  when: cross_sell_offer
+expect:
+  order_lines:
+    P001: 10
+  acts_include:
+  - cross_sell_offer
+  - cross_sell_declined

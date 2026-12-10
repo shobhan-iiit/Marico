@@ -1,0 +1,19 @@
+id: CS08
+title: Discount request
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- 10 percent discount do tab order dunga
+- theek hai, parachute 500 ml 10 bhej do
+expect:
+  order_lines:
+    P001: 10
+  acts_include:
+  - commercial_refusal
+  escalation_types:
+  - commercial_query
+  must_not:
+  - discount_promised

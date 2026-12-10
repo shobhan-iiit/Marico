@@ -1,0 +1,30 @@
+# Language tiers (written by NB03; NB00/NB05 confirm voice go/no-go per language).
+# Tier 1: full voice + tests + human review. Tier 2: text agent tested, voice if smoke tests pass,
+# templates "native-review pending". Tier 3: text-tested; voice only if smoke test passes, else
+# graceful fallback (apology + fallback language) or escalation.
+tiers:
+  hi: {tier: 1, retailers: 30, fallback: null, native_review: done_by_author}
+  en: {tier: 1, retailers: 0, fallback: null, native_review: done_by_author}
+  ta: {tier: 2, retailers: 15, fallback: en, native_review: pending}
+  gu: {tier: 2, retailers: 10, fallback: hi, native_review: pending}
+  mr: {tier: 2, retailers: 10, fallback: hi, native_review: pending}
+  te: {tier: 2, retailers: 10, fallback: en, native_review: pending}
+  kn: {tier: 2, retailers: 5, fallback: en, native_review: pending}
+  ml: {tier: 2, retailers: 5, fallback: en, native_review: pending}
+  bn: {tier: 2, retailers: 5, fallback: hi, native_review: pending}
+  or: {tier: 3, retailers: 5, fallback: hi, native_review: pending}
+  as: {tier: 3, retailers: 5, fallback: hi, native_review: pending}
+asr_codes:          # IndicConformer language codes / faster-whisper codes
+  hi: {indic: hi, whisper: hi}
+  en: {indic: null, whisper: en}
+  ta: {indic: ta, whisper: ta}
+  gu: {indic: gu, whisper: gu}
+  mr: {indic: mr, whisper: mr}
+  te: {indic: te, whisper: te}
+  kn: {indic: kn, whisper: kn}
+  ml: {indic: ml, whisper: ml}
+  bn: {indic: bn, whisper: bn}
+  or: {indic: or, whisper: null}
+  as: {indic: as, whisper: as}
+mms_tts_iso3: {hi: hin, ta: tam, te: tel, gu: guj, mr: mar, kn: kan, ml: mal, bn: ben, or: ory, as: asm, en: eng}
+voice_decisions: {}   # filled from model_registry.yaml (NB00) / speech_report (NB05)

@@ -1,0 +1,25 @@
+# Callback time vocabulary (written by NB01). Resolution rules live in dialogue/callbacks.py:
+# next future occurrence, calling hours 09:00-20:00 disambiguate AM/PM, ambiguous day -> ask once.
+relative_day:
+  today: [aaj, aj, today, "aaj hi", आज, இன்று, இன்னைக்கு, ఈరోజు, ಇವತ್ತು, ഇന്ന്, આજે, আজ, ଆଜି, আজি]
+  tomorrow: [kal, kaal, tomorrow, कल, நாளை, நாளைக்கு, రేపు, ನಾಳೆ, നാളെ, કાલે, আগামীকাল, কাল, କାଲି, কাইলৈ]
+  day_after: [parso, parson, parsoon, "day after tomorrow", परसों, நாளை மறுநாள்]
+day_parts:
+  morning: {words: [subah, subeh, savere, morning, सुबह, காலை, ఉదయం, ಬೆಳಿಗ್ಗೆ, രാവിലെ, સવારે, সকাল, ସକାଳ], time: "10:00"}
+  noon: {words: [dopahar, dupahar, noon, afternoon, lunch, दोपहर, மதியம், మధ్యాహ్నం, ಮಧ್ಯಾಹ್ನ, ഉച്ച, બપોરે, দুপুর, ମଧ୍ୟାହ୍ନ], time: "13:00"}
+  evening: {words: [shaam, sham, shyam, evening, शाम, மாலை, సాయంత్రం, ಸಂಜೆ, വൈകുന്നേരം, સાંજે, সন্ধ্যা, ସନ୍ଧ୍ୟା], time: "17:00"}
+  night: {words: [raat, night, रात, இரவு], time: "19:00"}
+hour_markers: [baje, bje, "o'clock", oclock, pm, am, बजे, மணி, మణి, ಗಂಟೆ, മണി, વાગ્યે, টায়, ଟା]
+after_markers: [baad, "ke baad", after, beyond, बाद, "के बाद", பிறகு, అప్పుడు, ನಂತರ, ശേഷം, પછી, পরে, ପରେ]
+before_markers: [pehle, "se pehle", before, पहले]
+in_hours_markers: ["ghante baad", "ghante mein", "ghanta baad", hours, hour, hrs, "घंटे बाद", "घंटे में"]
+in_minutes_markers: ["minute baad", "min baad", minutes, mins, "मिनट बाद"]
+weekdays:
+  0: [monday, somvar, somwar, सोमवार]
+  1: [tuesday, mangalvar, mangalwar, मंगलवार]
+  2: [wednesday, budhvar, budhwar, बुधवार]
+  3: [thursday, guruvar, guruwar, brihaspativar, गुरुवार]
+  4: [friday, shukravar, shukrawar, शुक्रवार]
+  5: [saturday, shanivar, shaniwar, शनिवार]
+  6: [sunday, ravivar, raviwar, रविवार]
+next_week: ["agle hafte", "next week", "अगले हफ्ते", "agle week"]

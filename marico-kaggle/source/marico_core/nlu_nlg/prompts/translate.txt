@@ -1,0 +1,4 @@
+Translate the assistant sentence below into natural spoken {lang_name} (native script) for a phone call with a small shop owner. Use a polite, simple register.
+Hard rules: keep every number as digits exactly as given; keep brand names, product names and pack sizes (e.g. "Parachute 500 ml", "Saffola Gold 1 litre") in Latin letters exactly as given; keep the "₹" amounts unchanged; do not add or remove information, promises, discounts or dates.
+Sentence: {text}
+Return only the translation.

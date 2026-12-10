@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Complaint",
+  "type": "object",
+  "required": [
+    "complaint_id",
+    "call_id",
+    "retailer_id",
+    "created_at_ist",
+    "category",
+    "priority",
+    "status"
+  ],
+  "properties": {
+    "complaint_id": {
+      "type": "string"
+    },
+    "call_id": {
+      "type": "string"
+    },
+    "retailer_id": {
+      "type": "string"
+    },
+    "created_at_ist": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "wrong_quantity",
+        "wrong_item",
+        "damaged",
+        "missing",
+        "other"
+      ]
+    },
+    "sku_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expected_qty_from_record": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "order_date_from_record": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "received_qty_stated": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "retailer_text": {
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "status": {
+      "enum": [
+        "open"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Rewrite the assistant sentence below so it sounds natural and warm for a phone call with a small shop owner, in {lang_name}. Keep it to 1-2 short sentences.
+Hard rules: keep EVERY number, price, product name and pack size exactly as given (digits stay digits); do not add any new number, product, price, discount, scheme, promise or date; keep brand names in Latin letters; keep the same meaning and the same question (if any).
+Sentence: {text}
+Return only the rewritten sentence.

@@ -1,0 +1,65 @@
+# Per-language confirmations / denials / hedges (written by NB01).
+# Matching is on whole tokens or phrases after normalisation. "Yes, but..." and any
+# yes+no conflict are treated as NOT confirmed (hedged).
+hi:
+  "yes": [haan, han, haa, ha, haanji, hanji, "haan ji", ji, jee, "ji haan", theek, thik, "theek hai", "thik hai", bilkul,
+        "kar do", "kar dijiye", "kar dena", "kar dijie", "bhej do", "bhej dijiye", "bhej dena", "de do", "de dijiye", chalega,
+        "sahi hai", sahi, confirm, done, ok, okay, "pakka", "zaroor", "jarur", "haan bhai", "bolo", "boliye", "bataiye", "batao",
+        हाँ, हां, हा, जी, "जी हाँ", "ठीक है", ठीक, बिल्कुल, "कर दो", "कर दीजिए", "भेज दो", "भेज दीजिए", "दे दो", चलेगा, "सही है", सही,
+        कन्फर्म, ज़रूर, ओके, बोलिए, बोलो, बताइए]
+  "no": [nahi, nahin, nai, na, naa, mat, "mat karo", nope, galat, "galat hai", cancel, "nahi chahiye", "rehne do", "rahne do",
+       "abhi nahi", नहीं, नही, ना, मत, गलत, "नहीं चाहिए", "रहने दो", कैंसल]
+  hedge: [lekin, magar, par, but, "ek minute", ruko, "ruk jao", wait, "ek second", shayad, "pata nahi", लेकिन, मगर, पर, रुको,
+          "एक मिनट", शायद]
+  softener_after: [do, de, dijiye, karo, bhejo, bhej, dena, dijie, करो, दो, दीजिए, भेजो]   # "bhej do na" -> 'na' is a softener
+en:
+  "yes": ["yes", yeah, yep, yup, ok, okay, sure, "go ahead", confirm, confirmed, correct, right, fine, "that's right", "sounds good",
+        "please do", "do it", absolutely, definitely, speaking, "tell me", "go on", proceed, "place it", "place the order"]
+  "no": ["no", nope, "not now", "don't", dont, cancel, wrong, incorrect, "not interested", never, nah]
+  hedge: [but, wait, "hold on", maybe, "not sure", "one minute", "one second", actually]
+  softener_after: []
+ta:
+  "yes": [aamaa, aama, aam, sari, seri, "sari sari", ok, "anuppunga", "podunga", ஆமா, ஆம், சரி, "சரி சரி", அனுப்புங்க, போடுங்க, கன்ஃபர்ம்]
+  "no": [illa, illai, vendaam, venda, "vendam", இல்லை, இல்ல, வேண்டாம், வேணாம்]
+  hedge: [aanaa, "konjam iru", ஆனா, "கொஞ்சம் இருங்க"]
+  softener_after: []
+te:
+  "yes": [avunu, sare, ok, అవును, సరే, ఓకే]
+  "no": [ledu, vaddu, లేదు, వద్దు]
+  hedge: [kaani, కానీ]
+  softener_after: []
+kn:
+  "yes": [haudu, sari, ok, ಹೌದು, ಸರಿ]
+  "no": [illa, beda, ಇಲ್ಲ, ಬೇಡ]
+  hedge: [aadre, ಆದರೆ]
+  softener_after: []
+ml:
+  "yes": [athe, sheri, ok, അതെ, ശരി]
+  "no": [illa, venda, ഇല്ല, വേണ്ട]
+  hedge: [pakshe, പക്ഷേ]
+  softener_after: []
+gu:
+  "yes": [ha, haa, haan, saru, barabar, ok, હા, સારું, બરાબર]
+  "no": [na, nahi, ના, નહીં]
+  hedge: [pan, પણ]
+  softener_after: []
+mr:
+  "yes": [ho, hoy, theek, chalel, ok, हो, होय, ठीक, चालेल]
+  "no": [nahi, naahi, नाही, नको]
+  hedge: [pan, पण]
+  softener_after: []
+bn:
+  "yes": [hyan, ha, thik, "thik ache", ok, হ্যাঁ, "ঠিক আছে", ঠিক]
+  "no": [na, naa, "na na", না]
+  hedge: [kintu, কিন্তু]
+  softener_after: []
+or:
+  "yes": [han, ha, thik, ok, ହଁ, ଠିକ]
+  "no": [na, nahin, ନା, ନାହିଁ]
+  hedge: [kintu, କିନ୍ତୁ]
+  softener_after: []
+as:
+  "yes": [hoy, thik, ok, হয়, "ঠিক আছে"]
+  "no": [nohoy, nalage, নহয়, নালাগে]
+  hedge: [kintu, কিন্তু]
+  softener_after: []

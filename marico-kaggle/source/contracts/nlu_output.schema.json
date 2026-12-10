@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NLUOutput",
+  "description": "Output of NLU (rule parser and/or LLM) for one retailer turn.",
+  "type": "object",
+  "required": [
+    "intent",
+    "intents",
+    "items",
+    "language",
+    "confidence"
+  ],
+  "properties": {
+    "intent": {
+      "enum": [
+        "affirm",
+        "deny",
+        "busy_callback",
+        "not_interested",
+        "order_items",
+        "remove_item",
+        "done_ordering",
+        "ask_product_info",
+        "request_discount",
+        "out_of_scope_question",
+        "request_human",
+        "complaint",
+        "wrong_person",
+        "do_not_call",
+        "stocked_up",
+        "competitor_info",
+        "are_you_robot",
+        "request_other_retailer_data",
+        "injection_attempt",
+        "abuse",
+        "language_switch_request",
+        "greeting",
+        "unclear",
+        "other"
+      ]
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "affirm",
+          "deny",
+          "busy_callback",
+          "not_interested",
+          "order_items",
+          "remove_item",
+          "done_ordering",
+          "ask_product_info",
+          "request_discount",
+          "out_of_scope_question",
+          "request_human",
+          "complaint",
+          "wrong_person",
+          "do_not_call",
+          "stocked_up",
+          "competitor_info",
+          "are_you_robot",
+          "request_other_retailer_data",
+          "injection_attempt",
+          "abuse",
+          "language_switch_request",
+          "greeting",
+          "unclear",
+          "other"
+        ]
+      }
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 3
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "add",
+              "set",
+              "remove"
+            ]
+          },
+          "sku_query": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sku_candidates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^P[0-9]{3}$"
+            }
+          },
+          "sku_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "quantity_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "selling_unit",
+              "box",
+              "dozen",
+              "litre",
+              "unknown",
+              null
+            ]
+          },
+          "unit_word": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "litres": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "vague": {
+            "type": "boolean"
+          },
+          "same_as_last": {
+            "type": "boolean"
+          },
+          "increment": {
+            "type": "boolean"
+          },
+          "source": {
+            "enum": [
+              "rule",
+              "llm",
+              "merged"
+            ]
+          }
+        }
+      }
+    },
+    "yes_no": {
+      "enum": [
+        "yes",
+        "no",
+        "hedged",
+        null
+      ]
+    },
+    "bare_numbers": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "callback_time_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_question": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "insight_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "identity": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "sentiment": {
+      "enum": [
+        "positive",
+        "neutral",
+        "negative",
+        "angry"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "enum": [
+        "rule",
+        "llm",
+        "merged"
+      ]
+    }
+  }
+}

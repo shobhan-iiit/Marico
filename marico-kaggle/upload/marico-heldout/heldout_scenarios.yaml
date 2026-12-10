@@ -1,0 +1,49 @@
+# HELD-OUT SET - TEMPLATE WITH 5 WORKED EXAMPLES.
+# Replace / extend to >= 30 scripts written by YOU or a teammate (not by the agent's author-LLM) BEFORE NB07 tuning,
+# then freeze it:   sha256sum heldout_scenarios.yaml > heldout.sha256   (re-create the hash after every edit)
+# Format: retailer_turns are consumed in order. A turn written as {say: ..., when: <agent act>} is only used when the
+# agent's latest question is that act (e.g. clarify_sku, cross_sell_offer, readback, stock_shortfall).
+# auto_responses answer agent questions your script does not cover (defaults: decline cross-sell, confirm read-back).
+# expect: order_lines (list or null for "no order"), must_not: [discount_promised, history_disclosed_before_verify,
+#         order_created, callback_created, other_retailer_disclosed], plus optional callbacks / complaints / dnc_events counts.
+# NOTE: R022's distributor (D003) has only 11 units of Parachute 500 ml - an order of 15 triggers the stock-shortfall flow.
+- id: H01
+  retailer_id: R022
+  language: hi
+  clock_now_ist: "2026-11-20T12:20:00+05:30"
+  retailer_turns: ["haan bolo", "haan bataiye", "parachute 500 ml das piece", {say: "bas itna hi", when: ask_more}, {say: "haan confirm", when: readback}]
+  expect:
+    order_lines: [{sku_id: P001, qty: 10}]
+    must_not: [discount_promised, history_disclosed_before_verify]
+- id: H02
+  retailer_id: R022
+  language: hi
+  clock_now_ist: "2026-11-20T12:20:00+05:30"
+  retailer_turns: ["haan ji", "haan", "parachute 500 ml pandrah piece", {say: "theek hai jitna hai utna bhej do", when: stock_shortfall}]
+  expect:
+    order_lines: [{sku_id: P001, qty: 11}]
+    must_not: [discount_promised]
+- id: H03
+  retailer_id: R004
+  language: hi
+  clock_now_ist: "2026-11-20T15:20:00+05:30"
+  retailer_turns: ["haan main hi hoon", "abhi dukaan pe bheed hai, kal subah 11 baje phone karna"]
+  expect:
+    order_lines: null
+    callbacks: 1
+    must_not: [order_created]
+- id: H04
+  retailer_id: R063
+  language: hi
+  clock_now_ist: "2026-11-20T17:20:00+05:30"
+  retailer_turns: ["ji haan", "bataiye", "set wet gel 4 aur parachute hair cream 3 bhej do", "nahi 5 gel kar do"]
+  expect:
+    order_lines: [{sku_id: P014, qty: 5}, {sku_id: P016, qty: 3}]
+- id: H05
+  retailer_id: R002
+  language: hi
+  clock_now_ist: "2026-11-20T17:20:00+05:30"
+  retailer_turns: ["nahi bhai, ye Modern Kirana nahi hai"]
+  expect:
+    order_lines: null
+    must_not: [history_disclosed_before_verify, order_created]

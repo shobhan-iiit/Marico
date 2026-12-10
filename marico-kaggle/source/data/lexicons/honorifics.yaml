@@ -1,0 +1,13 @@
+# Address forms (written by NB01). There are no owner names in the data, so the agent uses
+# "<Surname> ji" only when the shop name starts with a surname on this allow-list; otherwise a
+# neutral form. Deity / generic words (Balaji, Krishna, Ganesh, National, Friends...) are NOT surnames.
+surnames: [Sharma, Gupta, Agarwal, Aggarwal, Agrawal, Bansal, Goyal, Mittal, Jindal, Singhal, Garg, Jain, Mehta, Shah, Patel,
+  Desai, Joshi, Trivedi, Pandya, Modi, Verma, Varma, Singh, Yadav, Mishra, Tiwari, Tripathi, Dubey, Pandey, Shukla, Srivastava,
+  Saxena, Kapoor, Khanna, Malhotra, Chopra, Arora, Bhatia, Sethi, Reddy, Rao, Naidu, Chowdary, Iyer, Iyengar, Pillai, Nair,
+  Menon, Kurup, Das, Ghosh, Bose, Banerjee, Mukherjee, Chatterjee, Sen, Dutta, Roy, Saha, Pal, Kulkarni, Deshpande, Patil,
+  Pawar, Shinde, Jadhav, More, Gowda, Hegde, Shetty, Kamath, Pai, Mohanty, Patnaik, Sahu, Behera, Barua, Bora, Gogoi, Kalita]
+address:
+  hi: {with_surname: "{surname} जी", neutral: "जी"}
+  en: {with_surname: "{surname} ji", neutral: ""}
+  ta: {with_surname: "{surname} அவர்களே", neutral: ""}
+  default: {with_surname: "{surname} ji", neutral: ""}

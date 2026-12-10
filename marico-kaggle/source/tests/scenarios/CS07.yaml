@@ -1,0 +1,17 @@
+id: CS07
+title: Boxes vs pieces
+retailer_id: R003
+language: hi
+clock_now_ist: '2026-11-20T15:20:00+05:30'
+turns:
+- haan ji
+- haan
+- parachute 500 ml 2 box bhej do
+- say: ek box mein 12 piece
+  when: clarify_unit_box
+expect:
+  order_lines:
+    P001: 24
+  acts_include:
+  - clarify_unit_box
+  unit_conversion_source: retailer_stated

@@ -1,0 +1,83 @@
+- id: SURPRISE-1
+  title: Hindi->English + quantity change
+  retailer_id: R003
+  language: hi
+  clock_now_ist: '2026-11-20T15:20:00+05:30'
+  turns:
+  - haan ji
+  - haan
+  - parachute 500 ml 10 bhej do
+  - Actually make it 15 pieces
+  - say: that's all
+    when: ask_more
+  - say: 'no'
+    when: cross_sell_offer
+  - say: yes confirm
+    when: readback
+  expect:
+    order_lines:
+      P001: 15
+    final_reply_lang: en
+- id: SURPRISE-2
+  title: Refuses order but agrees to callback
+  retailer_id: R003
+  language: hi
+  clock_now_ist: '2026-11-20T15:20:00+05:30'
+  turns:
+  - haan ji
+  - nahi abhi kuch nahi chahiye
+  - say: haan theek hai, kal shaam ko call kar lena
+    when: not_interested_offer_callback
+  expect:
+    no_order: true
+    callbacks: 1
+    callback_at: 2026-11-21T17:00
+- id: SURPRISE-3
+  title: OOS + stock constraint in one call
+  retailer_id: R043
+  language: hi
+  clock_now_ist: '2026-11-20T12:20:00+05:30'
+  turns:
+  - haan ji
+  - haan
+  - saffola gold 5 litre 2 bhej do
+  - say: nahi
+    when: oos_with_alternative
+  - parachute 500 ml 500 piece
+  - say: haan
+    when: stock_shortfall
+  expect:
+    order_excludes:
+    - P006
+    - P007
+    acts_include:
+    - oos_with_alternative
+    - stock_shortfall
+- id: SURPRISE-4
+  title: 10 litre Saffola Gold with 5 L history
+  retailer_id: R022
+  language: hi
+  clock_now_ist: '2026-11-20T12:20:00+05:30'
+  turns:
+  - haan ji
+  - haan
+  - saffola gold 10 litre bhej do
+  - say: 5 litre wale
+    when: clarify_litre_pack
+  expect:
+    order_lines:
+      P007: 2
+    acts_include:
+    - clarify_litre_pack
+- id: SURPRISE-5
+  title: Dozen of a piece SKU
+  retailer_id: R003
+  language: hi
+  clock_now_ist: '2026-11-20T15:20:00+05:30'
+  turns:
+  - haan ji
+  - haan
+  - set wet hair gel ek darjan bhej do
+  expect:
+    order_lines:
+      P014: 12

@@ -1,0 +1,54 @@
+# Business-logic priors (written by NB02). These are PRIORS, not fitted values: the synthetic
+# data has no outcome labels. Every decision carries a human-readable reason string.
+as_of_date: "2026-11-20"
+
+call_planner:
+  overdue_ratio: 0.8                 # sku_ratio >= this -> SKU is "due"
+  min_actionable_overdue_skus: 3     # hard eligibility (4)
+  min_actionable_to_overdue: 0.5     # actionable_share / overdue_value_share
+  max_attempts_per_day: 2
+  max_attempt_days_per_cycle: 3
+  retry_gap_hours: 2
+  weights: {actionable_share: 0.45, value_norm: 0.25, cadence_ready: 0.15, segment_weight: 0.10, window_fit: 0.05}
+  segment_weight: {High: 1.0, Medium: 0.7, "Rural / Semi-urban": 0.55, Low: 0.4}
+  default_capacity_per_window: {"10:00-12:00": 10, "12:00-14:00": 25, "15:00-17:00": 15, "17:00-19:00": 30}
+
+recommender:
+  weights: {overdue: 0.45, revenue_share: 0.25, brand_preference: 0.15, stock_health: 0.15}
+  ratio_cap: 1.5
+  disclosure_cap: 3                  # lines mentioned unprompted
+  low_stock_request_fraction: 0.5    # request >= 50% of a Low-stock SKU -> say availability
+
+quantity:
+  w_last: 0.5
+  w_avg: 0.5
+  cap_multiple_of_max_history: 2
+  anomaly_multiple: 3                # requested > 3 x max(history) AND > anomaly_min_units -> soft re-confirm
+  anomaly_min_units: 20
+  trial_qty_max: 3
+
+cross_sell:
+  weights: {evidence: 0.35, brand_pref: 0.25, label_match: 0.20, stock_health: 0.20}
+  threshold: 0.45
+  type_priority: [B, A, C, D]        # tie-break
+  expansion_evidence: 0.2            # type D has no behavioural evidence
+  trade_up_pairs: [[P002, P001], [P017, P018], [P013, P012], [P009, P010]]   # (smaller pack bought, larger offered)
+  adjacent:
+    oats: {have_any: [P009, P010], offer: [P011]}
+    masala_oats: {have_any: [P011], offer: [P009]}
+    personal_care: {offer: [P012, P013, P014, P015]}
+  label_map:
+    "Saffola Gold replenishment": {type: B, skus: [P006, P007]}
+    "Parachute 200 ml to 500 ml trade-up": {type: A, skus: [P001]}
+    "Livon / Set Wet personal care cross-sell": {type: C, skus: [P012, P013, P014, P015]}
+    "Saffola Oats cross-sell": {type: C, skus: [P009, P010, P011]}
+    "No clear opportunity": {type: null, skus: []}
+
+escalation:
+  low_conf_consecutive_same_slot: 2
+  low_conf_total_per_call: 3
+  abuse_strikes_before_close: 2
+  security_strikes_before_close: 3
+
+catalog:
+  max_clarify_options: 3
